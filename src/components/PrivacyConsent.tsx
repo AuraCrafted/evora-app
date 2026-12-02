@@ -16,6 +16,9 @@ export const PrivacyConsent = () => {
       return true;
     }
   });
+  // Keep this hook above every auth/acceptance guard: login must not add a hook.
+  // Dismissal is session-only and does not record policy acceptance.
+  const [dismissed, setDismissed] = useState(false);
 
   useEffect(() => {
     const onStorage = () => {
@@ -29,7 +32,7 @@ export const PrivacyConsent = () => {
     return () => window.removeEventListener("storage", onStorage);
   }, []);
 
-  if (loading || !user || accepted) return null;
+  if (loading || !user || accepted || dismissed) return null;
 
   const accept = () => {
     try {
@@ -41,11 +44,6 @@ export const PrivacyConsent = () => {
     setAccepted(true);
     window.dispatchEvent(new Event("privacy-accepted"));
   };
-
-  // Apple 5.1.1(i): declining must never trap the user behind a full-screen
-  // wall. "Not now" dismisses for this session without recording acceptance.
-  const [dismissed, setDismissed] = useState(false);
-  if (dismissed) return null;
 
   return (
     <div className="fixed inset-0 z-[110] bg-background/95 backdrop-blur-sm flex items-center justify-center px-5 animate-fade-in-up">

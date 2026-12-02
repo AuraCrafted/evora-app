@@ -18,3 +18,10 @@ Manual steps remaining for the user: App Store Connect App Privacy answers, resu
 - [x] Verify the revised notice in the preview (visible after opening screen; no runtime errors; build OK).
 - [x] Check AuraCrafted's privacy wording and existing link to Evora's policy.
 - [ ] Update AuraCrafted's broad privacy wording — blocked: the other project is read-only here; open its project chat to edit.
+
+## iPad login crash (Guideline 2.1(a))
+- [x] Audit all frontend files for conditional hooks and reproduce the confirmed privacy prompt violation in regression tests.
+- [x] Move privacy dismissal state before every render guard and add a dedicated hook-order lint command.
+- [x] Run regression tests (40 passing), hook-order lint, real signup/password-login/logout, existing-account session/logout, and screen navigation at wide iPad size.
+- [x] Document exact files changed, verification limits, and required iOS rebuild.
+- [ ] Verify the replacement archived build on physical iPad / iOS Simulator — blocked: Xcode and an iOS device are unavailable in this sandbox.
