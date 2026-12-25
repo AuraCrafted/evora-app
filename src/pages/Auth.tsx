@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { useAuth } from "@/hooks/useAuth";
+import { reportAuthFailure } from "@/lib/authDiagnostics";
 
 export default function Auth() {
   const navigate = useNavigate();
@@ -49,6 +50,7 @@ export default function Auth() {
         navigate(redirect, { replace: true });
       }
     } catch (err: any) {
+      reportAuthFailure(mode === "forgot" ? "reset" : mode, err);
       toast.error(err.message || "Something went wrong.");
     } finally {
       setSubmitting(false);
