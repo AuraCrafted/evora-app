@@ -27,14 +27,22 @@ export function readLocalAiConsent(): AiConsentRecord | null {
   }
 }
 
-export function writeLocalAiConsent(granted: boolean): AiConsentRecord {
-  const rec: AiConsentRecord = { granted, version: AI_CONSENT_VERSION, at: Date.now() };
+export function writeLocalAiConsent(granted: boolean, at = Date.now()): AiConsentRecord {
+  const rec: AiConsentRecord = { granted, version: AI_CONSENT_VERSION, at };
   try {
     localStorage.setItem(LOCAL_KEY, JSON.stringify(rec));
   } catch {
     // ignore
   }
   return rec;
+}
+
+export function clearLocalAiConsent(): void {
+  try {
+    localStorage.removeItem(LOCAL_KEY);
+  } catch {
+    // ignore
+  }
 }
 
 /** Resolve a stored record (local or server-shaped) into a status. */
