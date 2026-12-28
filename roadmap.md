@@ -40,6 +40,6 @@ Manual steps remaining for the user: App Store Connect App Privacy answers, resu
 - [x] Remove temporary diagnostic access and consent records.
 - [x] Fix server-authoritative consent saves, stale account/device consent, dialog save errors and manual retries, and consent-specific recovery in Coach/Journeys.
 - [x] Verify 55 regression tests, hook-order lint, clean build, and failed-save recovery on an iPhone-sized browser with simulated requests.
-- [ ] Match the original phone failure to the signed-in account — awaiting its email address.
+- [x] Match the phone test to the user-identified demo account: Apple Sandbox Evolve record exists, expired at 2026-12-27 22:55:56 UTC; no server AI-consent record at the 2026-12-28 check. Latest saved Coach user message was at 22:50:02 UTC, before expiry, so current expiry alone does not explain that earlier failure; its exact response remains unavailable. Do not grant consent or extend Apple access manually.
 - [ ] Delete the isolated diagnostic login/profile (account 0da28ca3-6454-4867-8217-9cb11e038397) — access and consent removed, but its session was lost before account deletion; needs an account-management capability.
 - [ ] Ship the new client recovery changes to the installed iOS app — requires a fresh iOS archive; publishing alone does not update the installed app.
