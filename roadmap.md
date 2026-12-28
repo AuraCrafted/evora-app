@@ -33,3 +33,13 @@ Manual steps remaining for the user: App Store Connect App Privacy answers, resu
 - [ ] Publish the existing web hook fix — awaiting permission to publish.
 - [x] Reassess native "Load failed": user reports it is no longer reproducible; supplied refresh-token warning is not evidence of a failed password login. Keep authentication architecture unchanged; collect a failed-request trace only if it recurs.
 - [x] Add regression coverage for manual sign-in, signup, and password-reset retries after network failures; no automatic resubmission or production authentication changes.
+
+## Coach and Journeys Sandbox investigation
+- [x] Read the supplied iPhone errors; they do not reveal the response status or exact rejection reason.
+- [x] Confirm live Coach and Journeys both return HTTP 200 with isolated Sandbox access and server-recorded AI consent; no model changes or deployments.
+- [x] Remove temporary diagnostic access and consent records.
+- [x] Fix server-authoritative consent saves, stale account/device consent, dialog save errors and manual retries, and consent-specific recovery in Coach/Journeys.
+- [x] Verify 55 regression tests, hook-order lint, clean build, and failed-save recovery on an iPhone-sized browser with simulated requests.
+- [ ] Match the original phone failure to the signed-in account — awaiting its email address.
+- [ ] Delete the isolated diagnostic login/profile (account 0da28ca3-6454-4867-8217-9cb11e038397) — access and consent removed, but its session was lost before account deletion; needs an account-management capability.
+- [ ] Ship the new client recovery changes to the installed iOS app — requires a fresh iOS archive; publishing alone does not update the installed app.

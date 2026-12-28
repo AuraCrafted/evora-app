@@ -12,6 +12,7 @@ import { AiConsentDialog } from "@/components/AiConsentDialog";
 import { supabase } from "@/integrations/supabase/client";
 import { sfx } from "@/lib/feedback";
 import { toast } from "sonner";
+import { getAiFunctionErrorCode, aiFunctionErrorMessage } from "@/lib/aiErrors";
 import { cn } from "@/lib/utils";
 
 const LEGACY_THREADS_KEY = "evora.coach.threads.v1";
@@ -383,9 +384,13 @@ const Coach = () => {
       void persistMessage(withAssistant.id, assistantMsg);
       sfx.coachMessage();
     } catch (err) {
-      console.error(err);
+      const code = await getAiFunctionErrorCode(err);
+      if (code === "ai_consent_required") {
+        aiConsent.reask();
+        setShowAiConsent(true);
+      }
       toast.error("Coach is taking a breath.", {
-        description: (err as Error).message || "Please try again in a moment.",
+        description: aiFunctionErrorMessage(code, "Please try again in a moment.", "Coach"),
       });
       sfx.error();
     } finally {
@@ -579,12 +584,12 @@ const Coach = () => {
 
       {showAiConsent && (
         <AiConsentDialog
-          onAgree={() => {
-            aiConsent.grant();
+          onAgree={async () => {
+            await aiConsent.grant();
             setShowAiConsent(false);
           }}
-          onNotNow={() => {
-            aiConsent.decline();
+          onNotNow={async () => {
+            await aiConsent.decline();
             setShowAiConsent(false);
           }}
         />

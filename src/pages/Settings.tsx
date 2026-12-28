@@ -392,11 +392,16 @@ const Settings = () => {
               right={
                 <Switch
                   checked={aiConsent.granted}
-                  onCheckedChange={(on) => {
+                  onCheckedChange={async (on) => {
                     sfx.tap();
                     if (on) setShowAiConsent(true);
                     else {
-                      aiConsent.decline();
+                      try {
+                        await aiConsent.decline();
+                      } catch {
+                        toast.error("Could not save your AI choice. Check your connection and try again.");
+                        return;
+                      }
                       toast.success("AI features off", {
                         description: "Nothing new is sent to AI providers. Everything else keeps working.",
                       });
@@ -419,12 +424,12 @@ const Settings = () => {
 
       {showAiConsent && (
         <AiConsentDialog
-          onAgree={() => {
-            aiConsent.grant();
+          onAgree={async () => {
+            await aiConsent.grant();
             setShowAiConsent(false);
           }}
-          onNotNow={() => {
-            aiConsent.decline();
+          onNotNow={async () => {
+            await aiConsent.decline();
             setShowAiConsent(false);
           }}
         />

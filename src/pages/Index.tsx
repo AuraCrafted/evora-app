@@ -156,7 +156,7 @@ const Roll = () => {
   // Apple 5.1.1(i): never send preferences to the AI provider before
   // explicit consent — ask once at the moment the first request would fire.
   useEffect(() => {
-    if (aiFetchingRef.current) return;
+    if (aiFetchingRef.current || aiConsent.loading) return;
     if (!prefs.completedAt) return;
     if (feedback.count < AI_FEEDBACK_THRESHOLD) return;
     if (aiConsent.status === "declined") return;
@@ -184,7 +184,7 @@ const Roll = () => {
         aiFetchingRef.current = false;
       });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [prefs.completedAt, feedback.count, aiConsent.status]);
+  }, [prefs.completedAt, feedback.count, aiConsent.status, aiConsent.loading]);
 
   const triggerRoll = (excludeId?: string) => {
     setRolling(true);
@@ -509,12 +509,12 @@ const Roll = () => {
       <CustomSuggestionsDialog open={showCustomDialog} onOpenChange={setShowCustomDialog} />
       {showAiConsent && (
         <AiConsentDialog
-          onAgree={() => {
-            aiConsent.grant();
+          onAgree={async () => {
+            await aiConsent.grant();
             setShowAiConsent(false);
           }}
-          onNotNow={() => {
-            aiConsent.decline();
+          onNotNow={async () => {
+            await aiConsent.decline();
             setShowAiConsent(false);
           }}
         />

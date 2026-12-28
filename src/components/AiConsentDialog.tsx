@@ -1,10 +1,11 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Sparkles, Check, X } from "lucide-react";
 import { sfx } from "@/lib/feedback";
 
 interface Props {
-  onAgree: () => void;
-  onNotNow: () => void;
+  onAgree: () => void | Promise<void>;
+  onNotNow: () => void | Promise<void>;
 }
 
 /**
@@ -13,6 +14,16 @@ interface Props {
  * real choice. No prechecked boxes; declining never blocks the rest of the app.
  */
 export const AiConsentDialog = ({ onAgree, onNotNow }: Props) => {
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
+  const choose = async (action: () => void | Promise<void>) => {
+    if (saving) return;
+    setSaving(true);
+    setError("");
+    try { await action(); } catch {
+      setError("Could not save your AI choice. Check your connection and try again.");
+    } finally { setSaving(false); }
+  };
   return (
     <div className="fixed inset-0 z-[120] bg-background/95 backdrop-blur-sm flex items-center justify-center px-5 animate-fade-in-up">
       <div className="w-full max-w-md rounded-3xl bg-card p-6 soft-shadow border border-border">
@@ -39,14 +50,16 @@ export const AiConsentDialog = ({ onAgree, onNotNow }: Props) => {
           else in Evora works either way.
         </p>
 
+        {error && <p role="alert" className="mt-3 text-sm text-destructive">{error}</p>}
         <div className="mt-6 flex flex-col gap-3">
           <Button
             variant="hero"
             size="lg"
             className="w-full"
+            disabled={saving}
             onClick={() => {
               sfx.tap();
-              onAgree();
+              void choose(onAgree);
             }}
           >
             <Check className="h-4 w-4" />
@@ -56,9 +69,10 @@ export const AiConsentDialog = ({ onAgree, onNotNow }: Props) => {
             variant="soft"
             size="lg"
             className="w-full"
+            disabled={saving}
             onClick={() => {
               sfx.tap();
-              onNotNow();
+              void choose(onNotNow);
             }}
           >
             <X className="h-4 w-4" />

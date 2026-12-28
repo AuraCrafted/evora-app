@@ -35,12 +35,12 @@ export function useAiConsent() {
     let cancelled = false;
     setLoading(true);
     setStatus("unknown");
-    supabase
+    Promise.resolve(supabase
       .from("user_state")
       .select("value")
       .eq("user_id", user.id)
       .eq("key", AI_CONSENT_KEY)
-      .maybeSingle()
+      .maybeSingle())
       .then(({ data }) => {
         if (cancelled) return;
         const server = data?.value as unknown as AiConsentRecord | undefined;

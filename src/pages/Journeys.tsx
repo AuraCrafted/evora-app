@@ -12,6 +12,7 @@ import { journeys as starters } from "@/data/journeys";
 import { supabase } from "@/integrations/supabase/client";
 import { sfx } from "@/lib/feedback";
 import { haptic } from "@/lib/native";
+import { AiFunctionError, getAiFunctionErrorCode, aiFunctionErrorMessage } from "@/lib/aiErrors";
 import { cn } from "@/lib/utils";
 
 const EXAMPLES = [
@@ -26,14 +27,8 @@ const newId = () => Math.random().toString(36).slice(2) + Date.now().toString(36
 async function callCoach(body: Record<string, unknown>) {
   const { data, error } = await supabase.functions.invoke("journey-coach", { body });
   if (error) {
-    let msg = "Please try again in a moment.";
-    try {
-      const j = await (error as { context?: Response }).context?.json();
-      if (j?.error === "rate_limited") msg = "Too many requests. Wait a moment and try again.";
-      if (j?.error === "credits_exhausted") msg = "AI is unavailable right now.";
-      if (j?.error === "forbidden") msg = "Journeys need an active Evolve plan.";
-    } catch { /* noop */ }
-    throw new Error(msg);
+    const code = await getAiFunctionErrorCode(error);
+    throw new AiFunctionError(code, aiFunctionErrorMessage(code, "Please try again in a moment.", "Journeys"));
   }
   return data as {
     type: "question" | "plan" | "crisis" | "next_day";
@@ -76,6 +71,10 @@ const Journeys = () => {
       else upsert({ ...j, messages: msgs });
       sfx.coachMessage?.();
     } catch (e) {
+      if (e instanceof AiFunctionError && e.code === "ai_consent_required") {
+        aiConsent.reask();
+        setShowAiConsent(true);
+      }
       toast.error("Coach is taking a breath.", { description: (e as Error).message });
     } finally {
       setBusy(false);
@@ -167,6 +166,10 @@ const Journeys = () => {
       }
       setReply("");
     } catch (e) {
+      if (e instanceof AiFunctionError && e.code === "ai_consent_required") {
+        aiConsent.reask();
+        setShowAiConsent(true);
+      }
       toast.error("Coach is taking a breath.", { description: (e as Error).message });
     } finally {
       setBusy(false);
@@ -382,12 +385,12 @@ const Journeys = () => {
       <div className="pb-24" />
       {showAiConsent && (
         <AiConsentDialog
-          onAgree={() => {
-            aiConsent.grant();
+          onAgree={async () => {
+            await aiConsent.grant();
             setShowAiConsent(false);
           }}
-          onNotNow={() => {
-            aiConsent.decline();
+          onNotNow={async () => {
+            await aiConsent.decline();
             setShowAiConsent(false);
           }}
         />
