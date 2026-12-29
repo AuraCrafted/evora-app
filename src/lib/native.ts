@@ -63,8 +63,9 @@ export async function initNativeChrome(): Promise<void> {
   try {
     const { StatusBar, Style } = await import("@capacitor/status-bar");
     await StatusBar.setStyle({ style: Style.Light }).catch(() => {});
-    // Don't overlay, let content sit below the status bar; safe areas handle padding.
-    await StatusBar.setOverlaysWebView({ overlay: true }).catch(() => {});
+    // Keep the entire web view below the native status bar. CSS safe-area
+    // insets alone are not reliable across WKWebView/status-bar transitions.
+    await StatusBar.setOverlaysWebView({ overlay: false }).catch(() => {});
   } catch {
     // ignore
   }
