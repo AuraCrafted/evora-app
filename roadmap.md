@@ -43,3 +43,10 @@ Manual steps remaining for the user: App Store Connect App Privacy answers, resu
 - [x] Match the phone test to the user-identified demo account: Apple Sandbox Evolve record exists, expired at 2026-12-27 22:55:56 UTC; no server AI-consent record at the 2026-12-28 check. Latest saved Coach user message was at 22:50:02 UTC, before expiry, so current expiry alone does not explain that earlier failure; its exact response remains unavailable. Do not grant consent or extend Apple access manually.
 - [ ] Delete the isolated diagnostic login/profile (account 0da28ca3-6454-4867-8217-9cb11e038397) — access and consent removed, but its session was lost before account deletion; needs an account-management capability.
 - [ ] Ship the new client recovery changes to the installed iOS app — requires a fresh iOS archive; publishing alone does not update the installed app.
+
+## Replacement iOS release preparation
+- [x] Confirm the consent fixes and tracked StoreKit bridge are present; preserve authentication and subscription architecture.
+- [x] Run hook-order lint and all 55 tests; compile the production web bundle.
+- [x] Package and smoke-check the production web bundle for the existing Mac checkout: compiled sign-in manual retries and public privacy screen pass in an iPhone-sized browser; ZIP integrity and checksums verified. Bundle and Mac archive instructions delivered; no signed IPA produced.
+- [ ] Sync into the existing iOS project — awaiting the user's current iOS folder; do not generate a stand-in project.
+- [ ] Compile, sign, validate, and submit the replacement archive — requires Xcode on the user's Mac and the existing signing setup; perform native device and Sandbox purchase checks before submission.
