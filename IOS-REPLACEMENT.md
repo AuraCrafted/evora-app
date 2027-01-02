@@ -2,9 +2,9 @@
 
 ## Prepared here
 
-The production web bundle includes the existing consent recovery fixes and the privacy prompt hook-order fix. Hook-order lint and all 55 automated tests pass. Authentication, Apple subscription verification, the native StoreKit bridge, guest access rules, and AI models have not been changed for this release preparation.
+The production web bundle includes the existing consent recovery fixes, the privacy prompt hook-order fix, and the targeted non-overlay status-bar correction. Hook-order lint and all 57 automated tests pass. Authentication, Apple subscription verification, the native StoreKit bridge, guest access rules, and AI models have not been changed for this release preparation.
 
-This is not a signed iOS app or an App Store archive. This checkout has no app `ios/` project, and this Linux environment has no Xcode. The signed archive and device checks must be completed on the Mac with Evora's existing Xcode project. Do not run `cap add ios`, replace that project, or migrate its dependency manager for this update.
+This is not a signed iOS app or an App Store archive. The supplied Build 18 iOS project was inspected and copied into a temporary workspace; only its generated web assets and status-bar configuration were updated using `cap copy ios`. Native source, project settings, signing, identity, schemes, icons, StoreKit configuration, and SPM files were verified byte-identical. This Linux environment has no Xcode. The signed archive and device checks must be completed on the Mac. Do not run `cap add ios`, replace the project, or migrate its dependency manager for this update.
 
 ## Update the existing Mac project
 
@@ -38,4 +38,4 @@ Sandbox subscriptions can expire between test steps. Check access at the time of
 
 Automated tests and the production web build are checked here. Native compilation, code signing, real device networking, StoreKit purchases/restores, archive validation, and App Store submission are not verified here. Publishing the website does not update the installed iOS app.
 
-The downloadable bundle contains compiled `dist/` files and checksums for this preparation, not a regenerated native project. Prefer rebuilding from the updated source with the commands above; if using the supplied `dist/`, copy it into that same updated checkout before syncing, without overwriting its `ios/` folder.
+The updated native package contains the original uploaded `ios/` folder with generated web assets refreshed and status-bar overlay disabled. Use it within the same Mac checkout, where its existing relative SPM dependencies resolve to `node_modules/` and `native/evora-storekit/`. Its build number remains 18; choose a new number greater than the latest upload in Xcode before submitting. The accompanying report lists every changed, added, and removed native file. No signed IPA has been produced.

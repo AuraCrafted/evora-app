@@ -48,12 +48,12 @@ Manual steps remaining for the user: App Store Connect App Privacy answers, resu
 - [x] Confirm the consent fixes and tracked StoreKit bridge are present; preserve authentication and subscription architecture.
 - [x] Run hook-order lint and all 55 tests; compile the production web bundle.
 - [x] Package and smoke-check the production web bundle for the existing Mac checkout: compiled sign-in manual retries and public privacy screen pass in an iPhone-sized browser; ZIP integrity and checksums verified. Bundle and Mac archive instructions delivered; no signed IPA produced.
-- [ ] Sync into the existing iOS project — user uploaded the actual Build 18 project; inspect and update only generated app assets/configuration, preserving its native source, signing, identity, and StoreKit integration.
+- [x] Copy updated web assets into the actual uploaded Build 18 project with cap copy ios; verify all non-generated native files remain byte-identical. No native project regeneration or dependency migration.
 - [ ] Compile, sign, validate, and submit the replacement archive — requires Xcode on the user's Mac and the existing signing setup; perform native device and Sandbox purchase checks before submission.
 
 ## Build 18 targeted investigation
 - [x] Inspect actual uploaded native source and bundled consent/error handling; Build 18 lacks confirmed-save and consent-recovery fixes present in current source.
 - [x] Inspect backend/function and Gateway logs (no matching entries returned); directly test both functions as the demo account: HTTP 403 with forbidden. Current verified Evolve record is expired, and no account AI consent exists; do not bypass either gate.
 - [x] Identify native overlap: runtime explicitly enables status-bar overlay, and uploaded native configuration defaults to overlay. Disable overlay without changing header styling or authentication.
-- [ ] Run regression and browser checks; assemble updated assets using the actual project without regenerating it, and verify unchanged signing, identity, product IDs and StoreKit files.
-- [ ] Deliver a complete file-change/test report and targeted replacement package; signed archive and physical-device checks remain Mac-only.
+- [x] Run 57 passing tests and hook lint; production build and phone/wide-screen simulated consent-save and Coach/Journeys recovery checks pass. Copy assets into the actual project; verify unchanged signing, identity, product IDs and StoreKit files.
+- [x] Deliver complete file-change/test report and targeted replacement package with the original uploaded iOS folder, refreshed assets, minimal native config change, and checksums; signed archive and physical-device checks remain Mac-only.
